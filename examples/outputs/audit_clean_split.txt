@@ -1,0 +1,9 @@
+Audit of churn_train_clean.csv (2,843 rows) and churn_test_clean.csv (938 rows), target 'churned' (binary classification)
+
+A101  duplicate rows             OK    no test row appears in train
+A102  group overlap              OK    no 'customer_id' value is in both sets
+A103  time overlap               OK    every test row is after 2020-07-12
+A104  identifier columns         OK    none found
+A105  single-feature power       OK    strongest: contract 0.70, support_calls 0.67, tenure_months 0.59 (AUC)
+
+No leakage found.

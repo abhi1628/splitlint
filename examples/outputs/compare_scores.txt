@@ -1,0 +1,7 @@
+example                          metric                                    leaky  clean     gap
+01 scale before split            test accuracy                             0.977  0.977  +0.000
+02 select features on noise      cross-validated accuracy on random data   0.795  0.510  +0.285
+03 oversample before split       minority-class F1                         0.995  0.247  +0.748
+04 fit on test                   test accuracy                             0.935  0.935  +0.000
+05 impute with global stats      test R2                                   0.371  0.371  +0.000
+06 target encoding               test R2                                   0.533  0.389  +0.144

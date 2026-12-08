@@ -1,0 +1,17 @@
+Audit of churn_train_random.csv (2,892 rows) and churn_test_random.csv (965 rows), target 'churned' (binary classification)
+
+A101  duplicate rows             WARN  18 test rows (1.9%) have identical features in train
+      Drop duplicates before splitting. Identifier columns are ignored in this comparison.
+A102  group overlap              WARN  612 'customer_id' values are in both sets, covering 793 test rows (82.2%)
+      Use GroupShuffleSplit or GroupKFold so each group lands on one side.
+A103  time overlap               WARN  965 test rows (100.0%) are older than the newest train row (2025-06-10)
+      For forecasting, split by time: train on the past, test on the future.
+A104  identifier columns         WARN  record_id
+      record_id: 100% unique values
+      Identifiers can encode row order or time. Drop them unless they are real features.
+A105  single-feature power       WARN  cancellation_fee_charged
+      cancellation_fee_charged: AUC 0.988 using this column alone
+      A single column this predictive is often computed from the target or recorded after it.
+
+Leakage impact: test AUC 0.993 with all features, 0.750 without cancellation_fee_charged, record_id (difference +0.243).
+5 warnings.

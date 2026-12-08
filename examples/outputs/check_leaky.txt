@@ -1,0 +1,22 @@
+examples/leaky/01_scale_before_split.py:14: SL101 StandardScaler.fit_transform() learns from data before the split (train_test_split, line 15).
+    fix: Split first and fit the transformer on the training part only, or put it in a Pipeline so cross-validation refits it per fold.
+examples/leaky/02_select_features_on_noise.py:18: SL102 SelectKBest.fit_transform() learns from data before cross-validation (cross_val_score, line 20).
+    fix: Do feature selection inside a Pipeline, after the split.
+examples/leaky/03_oversample_before_split.py:19: SL103 resample() learns from data before the split (train_test_split, line 23).
+    fix: Resample the training part only. With imbalanced-learn, use its Pipeline.
+examples/leaky/04_fit_on_test.py:19: SL201 StandardScaler.fit_transform() is fitted on test data (X_test).
+    fix: Fit on training data only and use transform or predict on the test set. Hold out a separate validation set for early stopping.
+examples/leaky/04_fit_on_test.py:22: SL201 PCA.fit() is fitted on test data (X_test).
+    fix: Fit on training data only and use transform or predict on the test set. Hold out a separate validation set for early stopping.
+examples/leaky/05_impute_with_global_stats.py:17: SL301 .mean() of the full dataset is used to transform it before the split (train_test_split, line 21).
+    fix: Compute the statistic on the training part, or use SimpleImputer or StandardScaler inside a Pipeline.
+examples/leaky/05_impute_with_global_stats.py:19: SL301 .mean() and .std() of the full dataset are used to transform it before the split (train_test_split, line 21).
+    fix: Compute the statistic on the training part, or use SimpleImputer or StandardScaler inside a Pipeline.
+examples/leaky/06_target_encoding.py:23: SL302 Feature built from the target column 'price' with groupby before the split (train_test_split, line 27).
+    fix: Compute target encodings on training folds only, for example with sklearn.preprocessing.TargetEncoder inside a Pipeline.
+examples/notebooks/leaky_workflow.ipynb:cell 5:1: SL301 .mean() of the full dataset is used to transform it before the split (train_test_split, cell 9, line 4).
+    fix: Compute the statistic on the training part, or use SimpleImputer or StandardScaler inside a Pipeline.
+examples/notebooks/leaky_workflow.ipynb:cell 9:2: SL101 StandardScaler.fit_transform() learns from data before the split (train_test_split, cell 9, line 4).
+    fix: Split first and fit the transformer on the training part only, or put it in a Pipeline so cross-validation refits it per fold.
+
+10 findings in 7 files.

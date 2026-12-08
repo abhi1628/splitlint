@@ -1,0 +1,28 @@
+SL101  preprocessing-before-split
+       A transformer (scaler, imputer, encoder, PCA, vectorizer) is fitted on data that is later split, so test-set statistics leak into training.
+       fix: Split first and fit the transformer on the training part only, or put it in a Pipeline so cross-validation refits it per fold.
+
+SL102  feature-selection-before-split
+       Features are selected using the target on data that is later split. The selection has already seen the test labels.
+       fix: Do feature selection inside a Pipeline, after the split.
+
+SL103  resampling-before-split
+       Over- or under-sampling runs before the split, so copies or synthetic neighbours of training rows end up in the test set.
+       fix: Resample the training part only. With imbalanced-learn, use its Pipeline.
+
+SL104  model-fit-on-unsplit-data
+       A model is fitted on the full dataset and then evaluated on part of it.
+       fix: Fit on the training part. Refit on all data only after evaluation is finished.
+
+SL201  fit-on-test-data
+       fit, fit_transform or fit_resample receives test data, including as an eval_set for early stopping.
+       fix: Fit on training data only and use transform or predict on the test set. Hold out a separate validation set for early stopping.
+
+SL301  global-statistic-before-split
+       A statistic of the whole dataset (mean, std, min, max, median, quantile) is used to transform it before the split.
+       fix: Compute the statistic on the training part, or use SimpleImputer or StandardScaler inside a Pipeline.
+
+SL302  target-derived-feature
+       A feature is built from the target column (for example a groupby mean of the target) before the split.
+       fix: Compute target encodings on training folds only, for example with sklearn.preprocessing.TargetEncoder inside a Pipeline.
+
