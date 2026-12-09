@@ -8,6 +8,7 @@ The paper draft that reports them is kept outside the repository.
 | Folder | Contents |
 |---|---|
 | `data/gitlab_sample.tsv` | the 5,000 randomly sampled GitLab projects (id, clone URL) |
+| `data/corpus_commits.tsv` | the commit cloned for each of the 4,903 projects, and whether it was a development or held-out project |
 | `data/dev_projects.txt` | the 822 projects used while fixing false positives; excluded from all results |
 | `labels/` | hand labels: `labels_rc.json` (201 findings from the release candidate, sample in `precision_sample.jsonl`), `labels_fresh.json` (54 findings from frozen 0.2.0, sample in `fresh_sample.jsonl`) |
 | `results/tables.md` | Tables 1-5 |
@@ -53,7 +54,8 @@ credit-card fraud and Melbourne daily minimum temperatures, saved as `titanic.cs
 
 ## Limits
 
-One annotator labelled every finding and was not blinded to the tool. Precision for rules
+One annotator labelled every finding and was not blinded to the tool; two colleagues
+reviewed the labels and agreed with all of them, which is weaker than independent labelling. Precision for rules
 without a fresh sample (SL102, SL103, SL301, SL302) rests on the sample that guided the
 fixes and is optimistic. The corpus is GitLab only, found by keyword search. Recall on the
-corpus was not measured. Commit hashes of the cloned projects were not recorded.
+corpus was not measured.
