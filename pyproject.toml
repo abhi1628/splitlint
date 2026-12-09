@@ -7,6 +7,7 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 110
 target-version = "py310"
+extend-exclude = ["study"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
