@@ -57,7 +57,7 @@ examples/leaky/03_oversample_before_split.py:19: SL103 resample() learns from da
 examples/leaky/04_fit_on_test.py:19: SL201 StandardScaler.fit_transform() is fitted on test data (X_test).
     fix: Fit on training data only and use transform or predict on the test set. Hold out a separate validation set for early stopping.
 ...
-10 findings in 7 files.
+8 findings in 6 files.
 ```
 
 The full output is in [examples/outputs/check_leaky.txt](examples/outputs/check_leaky.txt).
@@ -79,12 +79,19 @@ python -m splitlint rules                              # list the rules
 | SL102 | feature-selection-before-split | `SelectKBest().fit_transform(X, y)`, then CV         |
 | SL103 | resampling-before-split        | `SMOTE().fit_resample(X, y)`, then split             |
 | SL104 | model-fit-on-unsplit-data      | `model.fit(X, y)`, then `model.score(X_test, ...)`   |
-| SL201 | fit-on-test-data               | `scaler.fit_transform(X_test)`, `eval_set=[(X_test, y_test)]` |
+| SL201 | fit-on-test-data               | `scaler.fit_transform(X_test)`, early stopping on `(X_test, y_test)` |
+| SL202 | model-selection-on-test        | `for k in ...: KNN(k).fit(X_train, y_train).score(X_test, y_test)` |
 | SL301 | global-statistic-before-split  | `df.fillna(df.mean())`, `(X - X.mean()) / X.std()`  |
 | SL302 | target-derived-feature         | `df.groupby("city")["price"].transform("mean")`     |
 
 Each rule, with a fixed version of the code, is described in [docs/rules.md](docs/rules.md),
 along with how the checker works and what it cannot see.
+
+Some findings say "validation scores are optimistic". The test set was held out
+correctly, but a transformer was fitted on the whole training set before
+cross-validation, so the scores used to pick a model are slightly inflated. JSON output
+marks these with `"scope": "validation"` and gives every finding a `category`
+(`preprocessing`, `overlap` or `multi-test`, after Yang et al., 2022).
 
 Notebook findings point at the cell, counting markdown cells, as Jupyter and VS Code do:
 
@@ -156,6 +163,25 @@ of 0.993. `check` finds the mean imputation and the scaler fitted before the spl
 `audit`, run on a random split of the same data (the `churn_*_random.csv` files), finds
 the leaky columns, the duplicates and the customers on both sides.
 `clean_workflow.ipynb` fixes all of them and gets 0.766.
+
+## How well it works
+
+The [study/](study/) folder holds an evaluation on public code, with every script and
+result needed to rerun it:
+
+- **Real code.** On 3,204 machine-learning files from 1,204 randomly sampled public GitLab
+  projects (never used while building the checker), 579 (18.1%) have at least one leak
+  that affects the reported test score. In a hand-checked sample, about 9 in 10 findings
+  are real leaks (per rule: 0.73 to 1.00; see the study for sample sizes).
+- **Benchmark.** On 100 GitHub notebooks hand-labelled by Yang et al. (ASE 2022),
+  preprocessing leaks are found with precision 0.80 and recall 0.80 (v0.1.0: 0.81 and
+  0.65), and overlap leaks with 1.00 and 0.75. Multi-test leakage (reusing the test set
+  many times) is mostly out of scope: recall 0.09.
+- **Impact.** On public datasets, the leaks that are rare in practice are the ones that
+  move scores: SMOTE before the split (credit card fraud, +0.22 minority F1), target
+  encoding before the split (Titanic, +0.23 AUC), feature selection before
+  cross-validation (+0.26 accuracy on random labels). A scaler fitted before the split
+  changed scores by less than 0.01 on Iris, Pima diabetes and Telco churn.
 
 ## Using it in CI
 

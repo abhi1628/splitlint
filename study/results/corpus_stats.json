@@ -1,0 +1,179 @@
+{
+ "listed_projects": 16003,
+ "sampled_projects": 5000,
+ "cloned_projects": 4903,
+ "dev_projects": 822,
+ "all_files_incl_duplicates": 8917,
+ "duplicates_removed": 2034,
+ "v0.2.0": {
+  "files": 6883,
+  "projects": 1204,
+  "notebooks": 2250,
+  "eval_files": 3204,
+  "eval_projects": 908,
+  "files_with_findings": 766,
+  "files_with_test_scope_findings": 659,
+  "eval_files_with_test_scope_findings": 579,
+  "projects_with_test_scope_findings": 341,
+  "findings": 1346,
+  "by_code": {
+   "SL101": {
+    "findings": 424,
+    "files": 302,
+    "projects": 167
+   },
+   "SL101 (validation)": {
+    "findings": 228,
+    "files": 134,
+    "projects": 84
+   },
+   "SL102": {
+    "findings": 8,
+    "files": 7,
+    "projects": 6
+   },
+   "SL102 (validation)": {
+    "findings": 5,
+    "files": 3,
+    "projects": 2
+   },
+   "SL103": {
+    "findings": 24,
+    "files": 20,
+    "projects": 11
+   },
+   "SL103 (validation)": {
+    "findings": 16,
+    "files": 12,
+    "projects": 11
+   },
+   "SL104": {
+    "findings": 45,
+    "files": 33,
+    "projects": 24
+   },
+   "SL201": {
+    "findings": 233,
+    "files": 175,
+    "projects": 123
+   },
+   "SL202": {
+    "findings": 139,
+    "files": 97,
+    "projects": 62
+   },
+   "SL301": {
+    "findings": 217,
+    "files": 119,
+    "projects": 83
+   },
+   "SL301 (validation)": {
+    "findings": 3,
+    "files": 3,
+    "projects": 3
+   },
+   "SL302": {
+    "findings": 4,
+    "files": 2,
+    "projects": 2
+   }
+  },
+  "by_category": {
+   "multi-test": {
+    "findings": 190,
+    "files": 137
+   },
+   "preprocessing": {
+    "findings": 819,
+    "files": 510
+   },
+   "overlap": {
+    "findings": 85,
+    "files": 68
+   }
+  },
+  "files_with_parse_errors": 282,
+  "unreadable_files": 140,
+  "crashes": 0,
+  "seconds_median": 0.0022,
+  "seconds_p95": 0.0168,
+  "seconds_max": 0.211,
+  "seconds_total": 31.6268
+ },
+ "v0.1.0": {
+  "files": 6883,
+  "projects": 1204,
+  "notebooks": 2250,
+  "eval_files": 3204,
+  "eval_projects": 908,
+  "files_with_findings": 643,
+  "files_with_test_scope_findings": 643,
+  "eval_files_with_test_scope_findings": 567,
+  "projects_with_test_scope_findings": 344,
+  "findings": 1150,
+  "by_code": {
+   "SL101": {
+    "findings": 444,
+    "files": 305,
+    "projects": 171
+   },
+   "SL102": {
+    "findings": 7,
+    "files": 6,
+    "projects": 5
+   },
+   "SL103": {
+    "findings": 36,
+    "files": 21,
+    "projects": 11
+   },
+   "SL104": {
+    "findings": 71,
+    "files": 53,
+    "projects": 37
+   },
+   "SL201": {
+    "findings": 334,
+    "files": 225,
+    "projects": 142
+   },
+   "SL301": {
+    "findings": 254,
+    "files": 129,
+    "projects": 88
+   },
+   "SL302": {
+    "findings": 4,
+    "files": 2,
+    "projects": 2
+   }
+  },
+  "by_category": {
+   "null": {
+    "findings": 1150,
+    "files": 643
+   }
+  },
+  "files_with_parse_errors": 295,
+  "unreadable_files": 140,
+  "crashes": 0,
+  "seconds_median": 0.0018,
+  "seconds_p95": 0.0145,
+  "seconds_max": 0.1503,
+  "seconds_total": 26.2567
+ },
+ "years_last_activity": {
+  "2015": 178,
+  "2016": 57,
+  "2017": 56,
+  "2018": 655,
+  "2019": 530,
+  "2020": 958,
+  "2021": 298,
+  "2022": 463,
+  "2023": 643,
+  "2024": 758,
+  "2025": 416,
+  "2026": 1871
+ }
+}

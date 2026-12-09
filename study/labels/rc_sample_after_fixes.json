@@ -1,0 +1,86 @@
+{
+ "SL101": {
+  "tp_kept": 18,
+  "tp_lost": 3,
+  "fp_kept": 4,
+  "fp_removed": 0,
+  "precision_on_survivors": 0.82
+ },
+ "SL101 (validation)": {
+  "tp_kept": 25,
+  "tp_lost": 0,
+  "fp_kept": 0,
+  "fp_removed": 0,
+  "precision_on_survivors": 1.0
+ },
+ "SL102": {
+  "tp_kept": 7,
+  "tp_lost": 0,
+  "fp_kept": 0,
+  "fp_removed": 0,
+  "precision_on_survivors": 1.0
+ },
+ "SL102 (validation)": {
+  "tp_kept": 3,
+  "tp_lost": 0,
+  "fp_kept": 0,
+  "fp_removed": 0,
+  "precision_on_survivors": 1.0
+ },
+ "SL103": {
+  "tp_kept": 16,
+  "tp_lost": 0,
+  "fp_kept": 0,
+  "fp_removed": 6,
+  "precision_on_survivors": 1.0
+ },
+ "SL103 (validation)": {
+  "tp_kept": 12,
+  "tp_lost": 0,
+  "fp_kept": 0,
+  "fp_removed": 2,
+  "precision_on_survivors": 1.0
+ },
+ "SL104": {
+  "tp_kept": 10,
+  "tp_lost": 0,
+  "fp_kept": 2,
+  "fp_removed": 13,
+  "precision_on_survivors": 0.83
+ },
+ "SL201": {
+  "tp_kept": 13,
+  "tp_lost": 0,
+  "fp_kept": 2,
+  "fp_removed": 10,
+  "precision_on_survivors": 0.87
+ },
+ "SL202": {
+  "tp_kept": 16,
+  "tp_lost": 0,
+  "fp_kept": 6,
+  "fp_removed": 3,
+  "precision_on_survivors": 0.73
+ },
+ "SL301": {
+  "tp_kept": 23,
+  "tp_lost": 0,
+  "fp_kept": 2,
+  "fp_removed": 0,
+  "precision_on_survivors": 0.92
+ },
+ "SL301 (validation)": {
+  "tp_kept": 2,
+  "tp_lost": 0,
+  "fp_kept": 1,
+  "fp_removed": 0,
+  "precision_on_survivors": 0.67
+ },
+ "SL302": {
+  "tp_kept": 1,
+  "tp_lost": 0,
+  "fp_kept": 1,
+  "fp_removed": 0,
+  "precision_on_survivors": 0.5
+ }
+}

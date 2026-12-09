@@ -11,6 +11,8 @@ from __future__ import annotations
 import ast
 import json
 import re
+import textwrap
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -50,10 +52,21 @@ def _suppressions(source: str) -> dict[int, set[str] | None]:
 
 
 def _parse(path: Path, source: str, cell: int | None) -> Block:
-    try:
-        tree = ast.parse(source, filename=str(path))
-    except SyntaxError as exc:
-        return Block(path, None, cell, error=f"syntax error on line {exc.lineno}: {exc.msg}")
+    # Invalid escape sequences in user code raise SyntaxWarning on Python 3.12+. They are
+    # the author's problem, not ours, so keep them off the terminal.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            tree = ast.parse(source, filename=str(path))
+        except SyntaxError as exc:
+            # Notebook cells pasted with leading indentation still run in IPython 8+.
+            dedented = textwrap.dedent(source)
+            if dedented == source:
+                return Block(path, None, cell, error=f"syntax error on line {exc.lineno}: {exc.msg}")
+            try:
+                tree = ast.parse(dedented, filename=str(path))
+            except SyntaxError:
+                return Block(path, None, cell, error=f"syntax error on line {exc.lineno}: {exc.msg}")
     return Block(path, tree, cell, suppressions=_suppressions(source))
 
 
@@ -90,7 +103,17 @@ def load(path: Path) -> list[Block]:
 def discover(paths: list[Path], exclude: list[str] | None = None) -> list[Path]:
     """Expand directories into the .py and .ipynb files they contain."""
     exclude = exclude or []
-    skip_dirs = {".git", ".venv", "venv", "__pycache__", ".ipynb_checkpoints", "node_modules"}
+    skip_dirs = {
+        ".git",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".ipynb_checkpoints",
+        "node_modules",
+        "site-packages",
+        "dist-packages",
+        ".tox",
+    }
     found: list[Path] = []
     for path in paths:
         if path.is_dir():

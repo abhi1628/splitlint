@@ -1,0 +1,5 @@
+{"_note": "Hand labels for fresh_sample.jsonl, drawn from the frozen v0.2.0 scan, excluding every file in the release-candidate sample and files viewed while fixing.",
+ "SL101": "TTTFTTTTTTTTTTT",
+ "SL104": "TFTTTTTTT",
+ "SL201": "TFTTTTTTTFTTTTT",
+ "SL202": "TFTTFTTTTFTTFTT"}

@@ -1,0 +1,16 @@
+{
+ "_note": "Hand labels for precision_sample.jsonl (scan of v0.2.0 release candidate, frozen before labelling). T = leak exists at the flagged place under the rule's definition; F = not a leak or analyzer error; M = test data passed to fit only to monitor the loss (no early stopping or checkpointing), counted as F in strict precision.",
+ "SL101": "TTTTTFTTTTTTTTTTFFTTFTTTT",
+ "SL101 (validation)": "TTTTTTTTTTTTTTTTTTTTTTTTT",
+ "SL201": "TFTTTMMFFTFTMMTFTFTTTMTTM",
+ "SL202": "TTTTFFFTTTTTFFTFFTFTTTFTT",
+ "SL301": "FTTFTTTTTTTTTTTTTTTTTTTTT",
+ "SL104": "FTFTFFTTFTFFFTFFFTTTFTFFF",
+ "SL103": "TTFTFTTTFFTTTTFFTTTTTT",
+ "SL103 (validation)": "TTTTTTTFTTTFTT",
+ "SL102": "TTTTTTT",
+ "SL102 (validation)": "TTT",
+ "SL301 (validation)": "TFT",
+ "SL302": "FT",
+ "_corrections": "SL102 (validation) items 1-2 relabelled F->T on re-inspection: features chosen by frequency across all CV folds are then cross-validated on the same data, which is a real selection leak (the message names the wrong reason)."
+}

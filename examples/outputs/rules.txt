@@ -18,6 +18,10 @@ SL201  fit-on-test-data
        fit, fit_transform or fit_resample receives test data, including as an eval_set for early stopping.
        fix: Fit on training data only and use transform or predict on the test set. Hold out a separate validation set for early stopping.
 
+SL202  model-selection-on-test
+       A loop refits a model for each hyperparameter value and scores every fit on the test set, so the test score of the chosen setting is optimistic.
+       fix: Choose settings with cross-validation or a validation set (GridSearchCV on the training data) and score only the final model on the test set.
+
 SL301  global-statistic-before-split
        A statistic of the whole dataset (mean, std, min, max, median, quantile) is used to transform it before the split.
        fix: Compute the statistic on the training part, or use SimpleImputer or StandardScaler inside a Pipeline.

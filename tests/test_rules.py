@@ -108,14 +108,14 @@ LEAKY = {
     "early stopping on test set": (
         """
         X_train, X_test, y_train, y_test = train_test_split(X, y)
-        model.fit(X_train, y_train, eval_set=[(X_test, y_test)])
+        model.fit(X_train, y_train, eval_set=[(X_test, y_test)], early_stopping_rounds=20)
         """,
         [("SL201", 3)],
     ),
     "keras validation_data is test": (
         """
         X_train, X_test, y_train, y_test = train_test_split(X, y)
-        model.fit(X_train, y_train, epochs=10, validation_data=(X_test, y_test))
+        model.fit(X_train, y_train, epochs=10, validation_data=(X_test, y_test), callbacks=[stop])
         """,
         [("SL201", 3)],
     ),
@@ -204,6 +204,125 @@ LEAKY = {
             return train_test_split(X, y)
         """,
         [("SL101", 3)],
+    ),
+    "numpy mean used to fill before split": (
+        """
+        df["Fare"] = df["Fare"].fillna(np.mean(df["Fare"]))
+        X_train, X_test, y_train, y_test = train_test_split(df, y)
+        """,
+        [("SL301", 2)],
+    ),
+    "global numpy statistic applied to training part": (
+        """
+        X_train, X_test, y_train, y_test = train_test_split(df, y)
+        X_train["Fare"] = X_train["Fare"].fillna(np.median(df["Fare"]))
+        """,
+        [("SL301", 3)],
+    ),
+    "test set filled with its own mean": (
+        """
+        X_train, X_test, y_train, y_test = train_test_split(df, y)
+        X_train = X_train.fillna(X_train.mean())
+        X_test = X_test.fillna(X_test.mean())
+        model.fit(X_train, y_train).score(X_test, y_test)
+        """,
+        [("SL201", 4)],
+    ),
+    "sklearn scale function before split": (
+        """
+        X = preprocessing.scale(X)
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        """,
+        [("SL101", 2)],
+    ),
+    "train and test concatenated then imputed": (
+        """
+        train = pd.read_csv("train.csv")
+        test = pd.read_csv("test.csv")
+        all_data = pd.concat([train, test])
+        all_data = all_data.fillna(all_data.mean())
+        X_train = all_data[: train.shape[0]]
+        X_test = all_data[train.shape[0] :]
+        """,
+        [("SL301", 5)],
+    ),
+    "scaler fitted on train and test combined": (
+        """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        X_all = np.concatenate([X_train, X_test])
+        sc = StandardScaler().fit(X_all)
+        X_test_s = sc.transform(X_test)
+        """,
+        [("SL201", 4)],
+    ),
+    "scaler on whole training set before validation split": (
+        """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        X_train = StandardScaler().fit_transform(X_train)
+        X_tr, X_val, y_tr, y_val = train_test_split(X_train, y_train)
+        """,
+        [("SL101", 3)],
+    ),
+    "smote on training set before cross-validation": (
+        """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        X_res, y_res = SMOTE().fit_resample(X_train, y_train)
+        cross_val_score(model, X_res, y_res, cv=5)
+        """,
+        [("SL103", 3)],
+    ),
+    "helper function that scales its input": (
+        """
+        def normalise(x):
+            return MinMaxScaler().fit_transform(x)
+        X = normalise(X)
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        """,
+        [("SL101", 4)],
+    ),
+    "helper cleaning function run on test file": (
+        """
+        def clean(df):
+            df["Age"] = df["Age"].fillna(df["Age"].median())
+            return df
+        train = pd.read_csv("train.csv")
+        test = pd.read_csv("test.csv")
+        train = clean(train)
+        test = clean(test)
+        """,
+        [("SL201", 8)],
+    ),
+    "standardised in one branch of an if": (
+        """
+        def run(df, standardize):
+            if standardize:
+                X = (df - df.mean()) / df.std()
+            else:
+                X = df
+            return train_test_split(X, y)
+        """,
+        [("SL301", 4)],
+    ),
+    "splitter stored on self": (
+        """
+        class Stacker:
+            def fit(self, X, y):
+                X = StandardScaler().fit_transform(X)
+                for tr, te in self.kfold.split(X, y):
+                    pass
+        """,
+        [("SL101", 4)],
+    ),
+    "k chosen by test accuracy": (
+        """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        scores = []
+        for k in range(1, 30):
+            knn = KNeighborsClassifier(n_neighbors=k)
+            knn.fit(X_train, y_train)
+            scores.append(accuracy_score(y_test, knn.predict(X_test)))
+        """,
+        [("SL202", 6)],
     ),
 }
 
@@ -300,6 +419,77 @@ CLEAN = {
         X = PolynomialFeatures(2).fit_transform(X)
         X_train, X_test, y_train, y_test = train_test_split(X, y)
         """,
+    "final refit on train and test combined": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        model.fit(X_train, y_train)
+        print(model.score(X_test, y_test))
+        final = model.fit(np.vstack([X_train, X_test]), np.hstack([y_train, y_test]))
+        """,
+    "k chosen on a validation set": """
+        X_tr, X_val, y_tr, y_val = train_test_split(X, y)
+        for k in range(1, 30):
+            knn = KNeighborsClassifier(n_neighbors=k).fit(X_tr, y_tr)
+            print(k, knn.score(X_val, y_val))
+        """,
+    "models compared in a cv loop": """
+        for train_idx, test_idx in KFold(5).split(X):
+            model = Ridge(alpha=1.0).fit(X[train_idx], y[train_idx])
+            print(model.score(X[test_idx], y[test_idx]))
+        """,
+    "test statistic that never reaches a model": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        test_time = np.array(test_time) / np.max(test_time)
+        plt.bar(names, test_time)
+        """,
+    "comparing models from a dict": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        models = {"lr": LogisticRegression(C=2.0), "svc": SVC(C=2.0)}
+        for name, base in models.items():
+            clf = OneVsRestClassifier(base).fit(X_train, y_train)
+            print(name, clf.score(X_test, y_test))
+        """,
+    "threshold tuned with cross-validation folds": """
+        for t in [0.5, 0.7, 0.9]:
+            for fold, (tr, te) in enumerate(StratifiedKFold(5).split(X, y)):
+                clf = SelfTrainingClassifier(SVC(), threshold=t).fit(X[tr], y[tr])
+                print(t, clf.score(X[te], y[te]))
+        """,
+    "comparing several models on the test set": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        for name, clf in [("lr", LogisticRegression()), ("rf", RandomForestClassifier())]:
+            clf.fit(X_train, y_train)
+            print(name, clf.score(X_test, y_test))
+        """,
+    "label encoder fitted on test is not leakage": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        X_test[:, 0] = LabelEncoder().fit_transform(X_test[:, 0])
+        """,
+    "test data used only to watch the loss": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        model.fit(X_train, y_train, epochs=10, validation_data=(X_test, y_test))
+        """,
+    "early stopping configured on the constructor": """
+        X_tr, X_val, y_tr, y_val = train_test_split(X, y)
+        model = XGBClassifier(early_stopping_rounds=10)
+        model.fit(X_tr, y_tr, eval_set=[(X_val, y_val)])
+        """,
+    "random undersampling before split": """
+        X_res, y_res = RandomUnderSampler().fit_resample(X, y)
+        down = resample(majority, replace=False, n_samples=len(minority))
+        X_train, X_test, y_train, y_test = train_test_split(X_res, y_res)
+        """,
+    "test set fetched from a dict is not a row split": """
+        X_tr = SMOTE().fit_resample(X_tr, y_tr)
+        X_test = best_split["X_test"]
+        """,
+    "numpy mean of scores": """
+        scores = cross_val_score(make_pipeline(StandardScaler(), SVC()), X, y)
+        print(np.mean(scores))
+        """,
+    "scaler on train then pipeline cv on raw train": """
+        X_train, X_test, y_train, y_test = train_test_split(X, y)
+        cross_val_score(make_pipeline(StandardScaler(), SVC()), X_train, y_train)
+        """,
 }
 
 
@@ -327,5 +517,70 @@ def test_bare_suppression_hides_every_rule():
     code = """
     X = StandardScaler().fit_transform(X)  # splitlint: ignore
     train_test_split(X, y)
+    """
+    assert lint(code) == []
+
+
+def test_early_stopping_set_on_constructor_is_seen():
+    code = """
+    X_train, X_test, y_train, y_test = train_test_split(X, y)
+    model = XGBClassifier(n_estimators=1000, early_stopping_rounds=10)
+    model.fit(X_train, y_train, eval_set=[(X_test, y_test)])
+    """
+    assert lint(code) == [("SL201", 4)]
+
+
+def test_model_refit_on_train_and_holdout_then_used_on_submission_file():
+    code = """
+    X_train, X_test, y_train, y_test = train_test_split(X, y)
+    model.fit(X_train, y_train)
+    print(model.score(X_test, y_test))
+    model.fit(pd.concat([X_train, X_test]), pd.concat([y_train, y_test]))
+    submission = model.predict(test)
+    """
+    assert lint(code) == []
+
+
+def test_enumerated_cv_split():
+    code = """
+    for fold, (tr, va) in enumerate(KFold(5).split(X_train)):
+        sc = StandardScaler()
+        X_tr = sc.fit_transform(X_train[tr])
+        X_va = sc.transform(X_train[va])
+    """
+    assert lint(code) == []
+
+
+def test_refit_on_training_part_is_not_the_full_data_fit():
+    code = """
+    tree = DecisionTreeClassifier()
+    tree.fit(X, y)
+    X_train, X_test, y_train, y_test = train_test_split(X, y)
+    tree.fit(X_train, y_train)
+    tree.predict(X_test)
+    """
+    assert lint(code) == []
+
+
+def test_fit_on_all_training_data_then_predict_separate_test_file():
+    code = """
+    train_X, val_X, train_y, val_y = train_test_split(X, y)
+    model.fit(train_X, train_y)
+    print(model.score(val_X, val_y))
+    final = RandomForestRegressor().fit(X, y)
+    test_X = pd.read_csv("test.csv")[features]
+    final.predict(test_X)
+    """
+    assert lint(code) == []
+
+
+def test_full_data_refit_predicting_test_file_that_shares_a_feature_list():
+    code = """
+    features = ["a", "b"]
+    X = home[features]
+    train_X, val_X, train_y, val_y = train_test_split(X, y)
+    full = RandomForestRegressor().fit(X, y)
+    test_X = test_data[features]
+    full.predict(test_X)
     """
     assert lint(code) == []

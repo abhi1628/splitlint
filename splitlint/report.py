@@ -34,6 +34,8 @@ def as_json(findings: list[Finding], errors: list[str]) -> str:
                 "line": f.line,
                 "column": f.col + 1,
                 "message": f.message,
+                "category": f.category,
+                "scope": f.scope,
                 "fix": f.rule.fix,
             }
             for f in findings

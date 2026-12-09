@@ -26,6 +26,8 @@ def test_json_output(tmp_path, capsys):
     assert finding["code"] == "SL101"
     assert finding["rule"] == "preprocessing-before-split"
     assert finding["line"] == 1
+    assert finding["category"] == "preprocessing"
+    assert finding["scope"] == "test"
 
 
 def test_github_annotations(tmp_path, capsys):
@@ -39,5 +41,5 @@ def test_github_annotations(tmp_path, capsys):
 def test_rules_lists_every_rule(capsys):
     assert main(["rules"]) == 0
     out = capsys.readouterr().out
-    for code in ["SL101", "SL102", "SL103", "SL104", "SL201", "SL301", "SL302"]:
+    for code in ["SL101", "SL102", "SL103", "SL104", "SL201", "SL202", "SL301", "SL302"]:
         assert code in out

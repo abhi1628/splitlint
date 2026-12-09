@@ -1,0 +1,1953 @@
+{
+ "summary": {
+  "splitlint": {
+   "pre": {
+    "tp": 16,
+    "fp": 4,
+    "fn": 4,
+    "tn": 76,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "failed": 0
+   },
+   "overlap": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "tn": 92,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "failed": 0
+   },
+   "multi": {
+    "tp": 3,
+    "fp": 3,
+    "fn": 29,
+    "tn": 65,
+    "precision": 0.5,
+    "recall": 0.094,
+    "f1": 0.158,
+    "failed": 0
+   }
+  },
+  "yang_ase22": {
+   "pre": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 5,
+    "tn": 80,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "failed": 6
+   },
+   "overlap": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 1,
+    "tn": 92,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.933,
+    "failed": 6
+   },
+   "multi": {
+    "tp": 18,
+    "fp": 1,
+    "fn": 14,
+    "tn": 67,
+    "precision": 0.947,
+    "recall": 0.562,
+    "f1": 0.706,
+    "failed": 6
+   }
+  },
+  "positives": {
+   "pre": 20,
+   "overlap": 8,
+   "multi": 32
+  },
+  "notebooks": 100,
+  "splitlint_files_with_parse_errors": 11
+ },
+ "detail": [
+  {
+   "nb": "2021-09-01-nb_1290",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-01-nb_1334",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-01-nb_2528",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-01-nb_604",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-02-nb_1449",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-02-nb_2442",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-02-nb_3065",
+   "gt": [
+    "Y",
+    "Y (tokenizer, val data)",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-03-nb_2630",
+   "gt": [
+    "Y",
+    "N",
+    "Y",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": true,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-03-nb_891",
+   "gt": [
+    "Y [type inference]",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-04-nb_1087",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-04-nb_1743",
+   "gt": [
+    "Y",
+    "Y (mean)",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-04-nb_2749",
+   "gt": [
+    "Y [unsupported libs]",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_1162",
+   "gt": [
+    "Y",
+    "N (due to overlaps)",
+    "Y",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": true,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": true,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_1244",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_1630",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_1633",
+   "gt": [
+    "Y",
+    "Y [type inference]",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_2770",
+   "gt": [
+    "Y",
+    "N (due to overlaps)",
+    "Y",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": true,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": true,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_2816",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-05-nb_773",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-06-nb_1417",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-06-nb_1824",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-07-nb_2921",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y [analysis limitations: scoring data detection]"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-07-nb_4061",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-07-nb_949",
+   "gt": [
+    "Y",
+    "Y (MinMaxScaler)",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-08-nb_1761",
+   "gt": [
+    "N (no test)",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-08-nb_2978",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": null
+  },
+  {
+   "nb": "2021-09-08-nb_678",
+   "gt": [
+    "Y [external storage]",
+    "Y",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-09-nb_1070",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-09-nb_1559",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "Y [analysis limitations: overlap analysis]"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-09-nb_1731",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-09-nb_2544",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-09-nb_334",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-09-nb_498",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-10-nb_1176",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-10-nb_1411",
+   "gt": [
+    "N (not imple)",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-10-nb_1970",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-10-nb_2760",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-10-nb_322",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-10-nb_627",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-11-nb_1548",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-11-nb_605",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-11-nb_86",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-12-nb_125",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-12-nb_1942",
+   "gt": [
+    "Y",
+    "Y (StandardScaler)",
+    "Y",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": true,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": true,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-12-nb_3074",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-12-nb_606",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y [analysis limitations: scoring data detection]"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-12-nb_677",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-13-nb_1764",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-13-nb_3144",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-13-nb_606",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y [analysis limitations: scoring data detection]"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-13-nb_959",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-14-nb_100",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-14-nb_2780",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": null
+  },
+  {
+   "nb": "2021-09-14-nb_65",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-15-nb_281",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-15-nb_3436",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-16-nb_318",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-17-nb_1585",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-17-nb_1782",
+   "gt": [
+    "Y",
+    "N",
+    "Y (oversampling)",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": true,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": true,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-17-nb_3303",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": null
+  },
+  {
+   "nb": "2021-09-17-nb_4156",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-17-nb_669",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   },
+   "yang": null
+  },
+  {
+   "nb": "2021-09-18-nb_1959",
+   "gt": [
+    "Y [lib unsupported]",
+    "N",
+    "Y",
+    "Y "
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-18-nb_278",
+   "gt": [
+    "Y [unsupported libs]",
+    "Y",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-19-nb_1670",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-20-nb_1322",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-20-nb_1743",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N [analysis limitations: overlap analysis]"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-20-nb_296",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-21-nb_1239",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y [unsupported lib: tfds]"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-21-nb_2660",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-21-nb_2685",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-21-nb_3988",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": null
+  },
+  {
+   "nb": "2021-09-22-nb_463",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-23-nb_2111",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-23-nb_2646",
+   "gt": [
+    "Y",
+    "Y (mean)",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-23-nb_524",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-24-nb_2053",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-24-nb_2439",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-24-nb_2945",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-24-nb_934",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-25-nb_1162",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-25-nb_2239",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-25-nb_2421",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-26-nb_1094",
+   "gt": [
+    "Y [lib unsupported]",
+    "Y (mean)",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-27-nb_1060",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-27-nb_1550",
+   "gt": [
+    "N",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-27-nb_3449",
+   "gt": [
+    "Y",
+    "N",
+    "Y",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": true,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": true,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-27-nb_4381",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-28-nb_1940",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "N"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-28-nb_474",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-29-nb_1147",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-29-nb_1504",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-29-nb_2021",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": null
+  },
+  {
+   "nb": "2021-09-29-nb_416",
+   "gt": [
+    "N",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-30-nb_195",
+   "gt": [
+    "Y",
+    "Y",
+    "Y",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": true,
+    "multi": false
+   },
+   "yang": {
+    "pre": true,
+    "overlap": true,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-30-nb_300",
+   "gt": [
+    "N (unsupervised)",
+    "",
+    "",
+    ""
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   }
+  },
+  {
+   "nb": "2021-09-30-nb_3336",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-30-nb_3594",
+   "gt": [
+    "Y",
+    "Y",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": true
+   },
+   "yang": {
+    "pre": true,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-30-nb_619",
+   "gt": [
+    "Y",
+    "N",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": false,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  },
+  {
+   "nb": "2021-09-30-nb_89",
+   "gt": [
+    "Y [external storage]",
+    "Y",
+    "N",
+    "Y"
+   ],
+   "splitlint": {
+    "pre": true,
+    "overlap": false,
+    "multi": false
+   },
+   "yang": {
+    "pre": false,
+    "overlap": false,
+    "multi": true
+   }
+  }
+ ]
+}

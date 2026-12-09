@@ -53,6 +53,14 @@ RULES: dict[str, Rule] = {
             "out a separate validation set for early stopping.",
         ),
         Rule(
+            "SL202",
+            "model-selection-on-test",
+            "A loop refits a model for each hyperparameter value and scores every fit on the "
+            "test set, so the test score of the chosen setting is optimistic.",
+            "Choose settings with cross-validation or a validation set (GridSearchCV on the "
+            "training data) and score only the final model on the test set.",
+        ),
+        Rule(
             "SL301",
             "global-statistic-before-split",
             "A statistic of the whole dataset (mean, std, min, max, median, quantile) is "
