@@ -1,6 +1,7 @@
 # Splitlint
 
 [![CI](https://github.com/abhi1628/splitlint/actions/workflows/ci.yml/badge.svg)](https://github.com/abhi1628/splitlint/actions/workflows/ci.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35261230-blue)](https://doi.org/10.6084/m9.figshare.35261230)
 
 Splitlint finds data leakage in machine learning projects: places where information
 from the test set reaches the model during training, so the reported score is better
@@ -214,6 +215,16 @@ each example is reported exactly as listed in `tests/test_examples.py`.
 - S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science", *Patterns*, 2023.
 - C. Yang et al., "Data Leakage in Notebooks: Static Detection and Better Processes", *ASE*, 2022.
 - S. Kaufman et al., "Leakage in Data Mining: Formulation, Detection, and Avoidance", *ACM TKDD*, 2012.
+
+## Citing
+
+If you use Splitlint in research, please cite the archived release:
+
+> A. Singh. *Splitlint 0.2.0: a train/test leakage checker for Python and Jupyter*.
+> Figshare, 2026. https://doi.org/10.6084/m9.figshare.35261230
+
+GitHub's "Cite this repository" button gives the same entry from
+[CITATION.cff](CITATION.cff).
 
 ## License
 
