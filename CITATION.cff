@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Splitlint, please cite it as below."
+title: "Splitlint: a train/test leakage checker for Python and Jupyter"
+type: software
+authors:
+  - family-names: Singh
+    given-names: Abhishek
+    affiliation: "Baderia Global Institute of Engineering and Management"
+version: 0.2.0
+date-released: "2026-12-09"
+doi: 10.6084/m9.figshare.35261230
+repository-code: "https://github.com/abhi1628/splitlint"
+license: MIT
+keywords:
+  - machine learning
+  - data leakage
+  - static analysis
+  - jupyter
